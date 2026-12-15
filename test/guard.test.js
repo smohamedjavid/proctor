@@ -41,6 +41,7 @@ test('guard: a public host passes and the checked address is the one returned', 
   const t = await resolvePublic('https://agent.example/answer?x=1', { lookup: lookupTo('93.184.216.34', '2606:2800::1') });
   assert.equal(t.address, '93.184.216.34'); assert.equal(t.host, 'agent.example'); assert.equal(t.url.pathname, '/answer');
   assert.equal(isBlockedAddress('8.8.8.8'), false); assert.equal(isBlockedAddress('2606:4700::1111'), false);
+  for (const a of ['::7f00:1', '::a9fe:a9fe', '64:ff9b:1::a9fe:a9fe', '::ffff:7f00:1', '3fff::1', '1::1']) assert.equal(isBlockedAddress(a), true, a);
 });
 
 function server(handler) {
