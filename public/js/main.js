@@ -12,6 +12,21 @@ async function getJson(url, init) {
   return body;
 }
 
+// ---- the title block of the form: exam id, date, graded totals
+function showHero(run) {
+  const id = $('hero-id');
+  clear(id).setAttribute('aria-label', run.exam.exam_id);
+  for (const ch of run.exam.exam_id) id.append(h('b', { 'aria-hidden': 'true' }, ch));
+  $('hero-when').textContent = when(run.exam.generated_at);
+  $('hero-fields').hidden = false;
+  const totals = run.candidates.filter((c) => c.report);
+  clear($('hero-total')).append(...totals.map((c) => h('p', { class: 'tot' },
+    h('span', { class: 'who' }, c.name),
+    h('span', { class: 'big' }, String(c.report.score), h('small', null, `/${c.report.total}`)),
+    h('span', { class: 'traps' }, `fell for ${c.report.traps.fell} of ${c.report.traps.set} traps`))));
+  $('hero-total').hidden = totals.length === 0;
+}
+
 // ---- the latest run
 async function showLatest() {
   let run;
@@ -20,6 +35,7 @@ async function showLatest() {
     return;
   }
   $('cards-meta').textContent = `Exam ${run.exam.exam_id}, written ${when(run.exam.generated_at)} from live CoinGecko and Solana data. ${run.exam.questions.length} questions.`;
+  showHero(run);
   clear($('sheet')).append(renderSheet({ questions: run.exam.questions, key: run.key, candidates: run.candidates, unavailable: run.unavailable }));
   const skipped = run.skipped?.length ? ` ${run.skipped.length} question${run.skipped.length > 1 ? 's' : ''} could not be built from live data and ${run.skipped.length > 1 ? 'were' : 'was'} left out: ${run.skipped.map((s) => s.id).join(', ')}.` : '';
   $('sheet-note').textContent = `Candidates saw only each question's text and answer format. The lookup bot is a naive baseline written for this exam.${skipped}`;

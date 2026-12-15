@@ -27,18 +27,20 @@ export function renderSheet({ questions, key, candidates, unavailable = [] }) {
   const keyBy = Object.fromEntries((key?.answers || []).map((k) => [k.id, k]));
   questions.forEach((q, i) => {
     const k = keyBy[q.id] || {};
-    const row = h('div', { class: 'row' });
+    const row = h('div', { class: `row${i % 10 >= 5 ? ' alt' : ''}` });
     const trap = k.trap;
     row.append(h('div', { class: 'qcell' },
-      h('p', { class: 'qtext' }, h('span', { class: 'qno' }, `${i + 1}.`), ' ', q.text),
-      trap ? h('p', { class: 'trap' }, h('span', { class: 'tag' }, 'Trap'), ' ', trap.name, '. ', trap.note) : null,
-      h('p', { class: 'truth' }, h('span', { class: 'tag' }, 'Key'), ' ', k.truth_text || 'revealed after grading'),
-      h('p', { class: 'src' }, h('span', { class: 'tag' }, 'From'), ' ', h('code', null, q.source?.endpoint || '-'))));
+      h('span', { class: 'qno' }, String(i + 1)),
+      h('div', { class: 'qbody' },
+        h('p', { class: 'qtext' }, q.text),
+        trap ? h('p', { class: 'trap' }, h('span', { class: 'tag' }, 'Trap'), ' ', h('span', { class: 'trapname' }, trap.name), '. ', trap.note) : null,
+        h('p', { class: 'truth' }, h('span', { class: 'tag' }, 'Key'), ' ', k.truth_text || 'revealed after grading'),
+        h('p', { class: 'src' }, h('span', { class: 'tag' }, 'From'), ' ', h('code', null, q.source?.endpoint || '-')))));
     for (const c of candidates) {
       const res = c.report?.results?.find((r) => r.id === q.id);
       const fell = res?.trap?.fell_for;
       row.append(h('div', { class: `cell ${res ? (res.correct ? 'ok' : 'bad') : ''}`, 'data-who': c.name },
-        c.report ? [h('code', { class: `ans${res && !res.correct ? ' struck' : ''}` }, shortAnswer(res?.answer)), mark(res), fell ? h('span', { class: 'pen fell' }, fell) : null]
+        c.report ? [h('span', { class: `bub${res?.answered ? ' filled' : ''}`, 'aria-hidden': 'true' }), h('code', { class: `ans${res && !res.correct ? ' struck' : ''}` }, shortAnswer(res?.answer)), mark(res), fell ? h('span', { class: 'pen fell' }, fell) : null]
           : h('span', { class: 'pen muted' }, 'did not finish')));
     }
     for (const u of unavailable) row.append(h('div', { class: 'cell off', 'data-who': u.name }, h('span', { class: 'pen muted' }, 'not sat')));

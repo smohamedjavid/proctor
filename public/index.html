@@ -7,15 +7,24 @@
 <meta name="description" content="An examiner agent that tests crypto agents on live CoinGecko and Solana data, with a sealed answer key and a report card.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/style.css">
-<link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
 <header class="masthead">
   <div class="wrap">
     <p class="attribution"><a href="https://www.coingecko.com/en/api" rel="noopener">Data by CoinGecko API</a>, with Solana chain state from a public RPC</p>
-    <h1>Proctor</h1>
-    <p class="lede">Dozens of crypto agents claim zero hallucination. Proctor writes a fresh exam from live data, with trap questions, seals the answer key, and grades whoever sits it.</p>
-    <p class="lede-sub">Every question names the endpoint its answer came from. The key's hash is published before anyone answers.</p>
+    <div class="title">
+      <div>
+        <h1>Proctor</h1>
+        <p class="lede">Dozens of crypto agents claim zero hallucination. Proctor writes a fresh exam from live data, with trap questions, seals the answer key, and grades whoever sits it.</p>
+        <p class="lede-sub">Every question names the endpoint its answer came from. The key's hash is published before anyone answers.</p>
+      </div>
+      <div class="total" id="hero-total" aria-label="Graded totals for the latest exam" hidden></div>
+    </div>
+    <div class="fields" id="hero-fields" hidden>
+      <p class="field"><span>Exam ID</span><span class="comb" id="hero-id" role="img"></span></p>
+      <p class="field"><span>Written</span><span class="fill" id="hero-when"></span></p>
+    </div>
   </div>
 </header>
 
