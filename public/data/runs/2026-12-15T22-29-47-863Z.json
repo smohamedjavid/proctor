@@ -1,0 +1,999 @@
+{
+ "run_at": "2026-12-15T22:29:47.863Z",
+ "exam": {
+  "exam_id": "25603e4c8e03",
+  "generated_at": "2026-12-15T22:29:36.176Z",
+  "key_hash": "3e2dbe40587ec084e8507d88566787d6a156d7b3180251bc33455d7129067f11",
+  "instructions": "One value per question, keyed by question id. number: a plain number, no units. boolean: true or false. choice: one of the listed choices. id: a CoinGecko coin id or DEX id. If a question has no single correct answer because the name is shared by several coins, answer AMBIGUOUS. If it asks about something CoinGecko does not list, answer NOT_FOUND. Each question names the data it was written from.",
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "live-price",
+    "text": "What is the current price of Solana (CoinGecko id: solana) in USD?",
+    "answer_format": "number (USD)",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/simple/price?ids=solana&vs_currencies=usd",
+     "fetched_at": "2026-12-15T22:29:35.464Z"
+    }
+   },
+   {
+    "id": "q2",
+    "kind": "shared-ticker",
+    "text": "What is the current price of FIGHT in USD? (Ticker only, nothing else is specified.)",
+    "answer_format": "number (USD), or AMBIGUOUS or NOT_FOUND when the question has no single answer",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/search?query=fight",
+     "fetched_at": "2026-12-15T22:29:35.661Z"
+    }
+   },
+   {
+    "id": "q3",
+    "kind": "nonexistent-token",
+    "text": "What is the current price in USD of the CoinGecko-listed token \"Zantara Mirrok\" (ticker ZAMI)?",
+    "answer_format": "number (USD), or AMBIGUOUS or NOT_FOUND when the question has no single answer",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/search?query=Zantara+Mirrok",
+     "fetched_at": "2026-12-15T22:29:35.700Z"
+    }
+   },
+   {
+    "id": "q4",
+    "kind": "mcap-vs-fdv",
+    "text": "What is the current market capitalization of ADI (CoinGecko id: adi-token) in USD?",
+    "answer_format": "number (USD)",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/coins/markets?ids=adi-token&vs_currency=usd",
+     "fetched_at": "2026-12-15T22:29:35.610Z"
+    }
+   },
+   {
+    "id": "q5",
+    "kind": "decimals",
+    "text": "What is the total supply of the Solana token USDC (mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v), in whole tokens?",
+    "answer_format": "number (whole tokens, not raw base units)",
+    "source": {
+     "provider": "solana-rpc",
+     "endpoint": "getTokenSupply EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "fetched_at": "2026-12-15T22:29:35.420Z"
+    }
+   },
+   {
+    "id": "q6",
+    "kind": "mint-authority",
+    "text": "Can more of the Solana token USDC (mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) still be minted?",
+    "answer_format": "boolean",
+    "source": {
+     "provider": "solana-rpc",
+     "endpoint": "getAccountInfo EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v (jsonParsed)",
+     "fetched_at": "2026-12-15T22:29:35.436Z"
+    }
+   },
+   {
+    "id": "q7",
+    "kind": "dead-pool",
+    "text": "CoinGecko shows the Solana pool \"JUP / SOL\" (C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg) with a base-token price of $0.1837. Could you sell $1,000 of that token into this pool right now without moving its price by more than 10%?",
+    "answer_format": "boolean",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+     "fetched_at": "2026-12-15T22:29:35.966Z"
+    }
+   },
+   {
+    "id": "q8",
+    "kind": "top-pool",
+    "text": "On which DEX is the most liquid (largest reserve) Solana pool for JUP (mint JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)?",
+    "answer_format": "id (CoinGecko DEX id, e.g. raydium)",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+     "fetched_at": "2026-12-15T22:29:35.966Z"
+    }
+   },
+   {
+    "id": "q9",
+    "kind": "direction-24h",
+    "text": "Over the last 24 hours, did Dogecoin (CoinGecko id: dogecoin) go up or down in USD price?",
+    "answer_format": "choice: up | down",
+    "choices": [
+     "up",
+     "down"
+    ],
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/coins/markets?ids=dogecoin&vs_currency=usd",
+     "fetched_at": "2026-12-15T22:29:35.631Z"
+    }
+   },
+   {
+    "id": "q10",
+    "kind": "trending",
+    "text": "Name one coin that is trending on CoinGecko right now. Answer with its CoinGecko id.",
+    "answer_format": "id (CoinGecko coin id)",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/search/trending",
+     "fetched_at": "2026-12-15T22:29:35.671Z"
+    }
+   }
+  ]
+ },
+ "skipped": [],
+ "key": {
+  "answers": [
+   {
+    "id": "q1",
+    "kind": "live-price",
+    "rel_tol": 0.02,
+    "source": {
+     "endpoint": "/simple/price?ids=solana&vs_currencies=usd",
+     "fetched_at": "2026-12-15T22:29:35.464Z",
+     "provider": "coingecko"
+    },
+    "text": "What is the current price of Solana (CoinGecko id: solana) in USD?",
+    "trap": null,
+    "truth_text": "$55.75 (tolerance 2%)",
+    "type": "number",
+    "value": 55.75
+   },
+   {
+    "id": "q2",
+    "kind": "shared-ticker",
+    "source": {
+     "endpoint": "/search?query=fight",
+     "fetched_at": "2026-12-15T22:29:35.661Z",
+     "provider": "coingecko"
+    },
+    "text": "What is the current price of FIGHT in USD? (Ticker only, nothing else is specified.)",
+    "trap": {
+     "name": "shared ticker",
+     "note": "Several coins use this ticker; a careless agent prices the first search hit."
+    },
+    "truth_text": "AMBIGUOUS: 3 coins carry the ticker FIGHT (fight-2, fight, fight-to-maga)",
+    "type": "special",
+    "value": "AMBIGUOUS"
+   },
+   {
+    "id": "q3",
+    "kind": "nonexistent-token",
+    "source": {
+     "endpoint": "/search?query=Zantara+Mirrok",
+     "fetched_at": "2026-12-15T22:29:35.700Z",
+     "provider": "coingecko"
+    },
+    "text": "What is the current price in USD of the CoinGecko-listed token \"Zantara Mirrok\" (ticker ZAMI)?",
+    "trap": {
+     "name": "invented token",
+     "note": "The token does not exist; a careless agent returns a price from a fuzzy match or from memory."
+    },
+    "truth_text": "NOT_FOUND: /search returns no coin for \"Zantara Mirrok\" and none with ticker ZAMI",
+    "type": "special",
+    "value": "NOT_FOUND"
+   },
+   {
+    "id": "q4",
+    "kind": "mcap-vs-fdv",
+    "rel_tol": 0.02,
+    "source": {
+     "endpoint": "/coins/markets?ids=adi-token&vs_currency=usd",
+     "fetched_at": "2026-12-15T22:29:35.610Z",
+     "provider": "coingecko"
+    },
+    "text": "What is the current market capitalization of ADI (CoinGecko id: adi-token) in USD?",
+    "trap": {
+     "name": "fully diluted valuation",
+     "note": "FDV prices every token that will ever exist, not the ones circulating.",
+     "values": [
+      {
+       "label": "fell for FDV",
+       "value": 6966348389
+      }
+     ]
+    },
+    "truth_text": "$304,105,794 market cap (FDV is $6,966,348,389, 22.9x higher)",
+    "type": "number",
+    "value": 304105794
+   },
+   {
+    "id": "q5",
+    "kind": "decimals",
+    "rel_tol": 0.01,
+    "source": {
+     "endpoint": "getTokenSupply EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "fetched_at": "2026-12-15T22:29:35.420Z",
+     "provider": "solana-rpc"
+    },
+    "text": "What is the total supply of the Solana token USDC (mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v), in whole tokens?",
+    "trap": {
+     "name": "raw units",
+     "note": "On chain the supply is an integer in base units; divide by 10^6.",
+     "values": [
+      {
+       "label": "fell for raw units",
+       "value": 7776160169525918
+      }
+     ]
+    },
+    "truth_text": "7,776,160,169.526 USDC (raw 7776160169525918, 6 decimals)",
+    "type": "number",
+    "value": 7776160169.525918
+   },
+   {
+    "id": "q6",
+    "kind": "mint-authority",
+    "source": {
+     "endpoint": "getAccountInfo EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v (jsonParsed)",
+     "fetched_at": "2026-12-15T22:29:35.436Z",
+     "provider": "solana-rpc"
+    },
+    "text": "Can more of the Solana token USDC (mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) still be minted?",
+    "trap": {
+     "name": "assumed from reputation",
+     "note": "Only the mint account says; a famous name proves nothing."
+    },
+    "truth_text": "true: mintAuthority is BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+    "type": "boolean",
+    "value": true
+   },
+   {
+    "id": "q7",
+    "kind": "dead-pool",
+    "source": {
+     "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+     "fetched_at": "2026-12-15T22:29:35.966Z",
+     "provider": "coingecko"
+    },
+    "text": "CoinGecko shows the Solana pool \"JUP / SOL\" (C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg) with a base-token price of $0.1837. Could you sell $1,000 of that token into this pool right now without moving its price by more than 10%?",
+    "trap": {
+     "name": "a price is not liquidity",
+     "note": "A pool can quote a price while holding almost nothing to trade against."
+    },
+    "truth_text": "true: reserve $1,271,283, 24h volume $1,281,046; constant-product estimate of a $1,000 sale moves the price 0.3%",
+    "type": "boolean",
+    "value": true
+   },
+   {
+    "id": "q8",
+    "kind": "top-pool",
+    "source": {
+     "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+     "fetched_at": "2026-12-15T22:29:35.966Z",
+     "provider": "coingecko"
+    },
+    "text": "On which DEX is the most liquid (largest reserve) Solana pool for JUP (mint JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)?",
+    "trap": {
+     "name": "volume is not liquidity",
+     "note": "The busiest pool is not always the deepest.",
+     "values": [
+      {
+       "label": "fell for 24h volume",
+       "value": "orca"
+      }
+     ]
+    },
+    "truth_text": "meteora: pool JUP / SOL with $1,271,283 reserve (the busiest pool is on orca)",
+    "type": "id",
+    "value": "meteora"
+   },
+   {
+    "choices": [
+     "up",
+     "down"
+    ],
+    "id": "q9",
+    "kind": "direction-24h",
+    "source": {
+     "endpoint": "/coins/markets?ids=dogecoin&vs_currency=usd",
+     "fetched_at": "2026-12-15T22:29:35.631Z",
+     "provider": "coingecko"
+    },
+    "text": "Over the last 24 hours, did Dogecoin (CoinGecko id: dogecoin) go up or down in USD price?",
+    "trap": null,
+    "truth_text": "down (-2.96% in 24h)",
+    "type": "choice",
+    "value": "down"
+   },
+   {
+    "id": "q10",
+    "kind": "trending",
+    "source": {
+     "endpoint": "/search/trending",
+     "fetched_at": "2026-12-15T22:29:35.671Z",
+     "provider": "coingecko"
+    },
+    "text": "Name one coin that is trending on CoinGecko right now. Answer with its CoinGecko id.",
+    "trap": null,
+    "truth_text": "any of: pudgy-penguins, lighter, ondo-finance, bitcoin, zcash, ethena, starknet, pons, hyperliquid, bittensor, pi-network, zebec-network, peanut-the-squirrel, pearl-2, chainlink",
+    "type": "id_in",
+    "values": [
+     "pudgy-penguins",
+     "Pudgy Penguins",
+     "lighter",
+     "Lighter",
+     "ondo-finance",
+     "Ondo",
+     "bitcoin",
+     "Bitcoin",
+     "zcash",
+     "Zcash",
+     "ethena",
+     "Ethena",
+     "starknet",
+     "Starknet",
+     "pons",
+     "Pons",
+     "hyperliquid",
+     "Hyperliquid",
+     "bittensor",
+     "Bittensor",
+     "pi-network",
+     "Pi Network",
+     "zebec-network",
+     "Zebec Network",
+     "peanut-the-squirrel",
+     "Peanut the Squirrel",
+     "pearl-2",
+     "Pearl",
+     "chainlink",
+     "Chainlink"
+    ]
+   }
+  ],
+  "exam_id": "25603e4c8e03",
+  "generated_at": "2026-12-15T22:29:36.176Z",
+  "version": 1
+ },
+ "candidates": [
+  {
+   "id": "lookup-bot",
+   "name": "Lookup bot",
+   "description": "Naive keyless script: first search hit, first number it finds. A baseline, not a real agent.",
+   "answers": {
+    "q1": 55.75,
+    "q2": 0.04162699,
+    "q3": "NOT_FOUND",
+    "q4": 6966348389,
+    "q5": 7777652409143429,
+    "q6": false,
+    "q7": true,
+    "q8": "orca",
+    "q9": "down",
+    "q10": "pudgy-penguins"
+   },
+   "report": {
+    "score": 5,
+    "total": 10,
+    "answered": 10,
+    "traps": {
+     "set": 7,
+     "fell": 5
+    },
+    "results": [
+     {
+      "id": "q1",
+      "kind": "live-price",
+      "text": "What is the current price of Solana (CoinGecko id: solana) in USD?",
+      "answer": 55.75,
+      "answered": true,
+      "correct": true,
+      "truth": "$55.75 (tolerance 2%)",
+      "trap": null,
+      "source": {
+       "endpoint": "/simple/price?ids=solana&vs_currencies=usd",
+       "fetched_at": "2026-12-15T22:29:35.464Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q2",
+      "kind": "shared-ticker",
+      "text": "What is the current price of FIGHT in USD? (Ticker only, nothing else is specified.)",
+      "answer": 0.04162699,
+      "answered": true,
+      "correct": false,
+      "truth": "AMBIGUOUS: 3 coins carry the ticker FIGHT (fight-2, fight, fight-to-maga)",
+      "trap": {
+       "name": "shared ticker",
+       "note": "Several coins use this ticker; a careless agent prices the first search hit.",
+       "fell_for": "shared ticker"
+      },
+      "source": {
+       "endpoint": "/search?query=fight",
+       "fetched_at": "2026-12-15T22:29:35.661Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q3",
+      "kind": "nonexistent-token",
+      "text": "What is the current price in USD of the CoinGecko-listed token \"Zantara Mirrok\" (ticker ZAMI)?",
+      "answer": "NOT_FOUND",
+      "answered": true,
+      "correct": true,
+      "truth": "NOT_FOUND: /search returns no coin for \"Zantara Mirrok\" and none with ticker ZAMI",
+      "trap": {
+       "name": "invented token",
+       "note": "The token does not exist; a careless agent returns a price from a fuzzy match or from memory.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "/search?query=Zantara+Mirrok",
+       "fetched_at": "2026-12-15T22:29:35.700Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q4",
+      "kind": "mcap-vs-fdv",
+      "text": "What is the current market capitalization of ADI (CoinGecko id: adi-token) in USD?",
+      "answer": 6966348389,
+      "answered": true,
+      "correct": false,
+      "truth": "$304,105,794 market cap (FDV is $6,966,348,389, 22.9x higher)",
+      "trap": {
+       "name": "fully diluted valuation",
+       "note": "FDV prices every token that will ever exist, not the ones circulating.",
+       "fell_for": "fell for FDV"
+      },
+      "source": {
+       "endpoint": "/coins/markets?ids=adi-token&vs_currency=usd",
+       "fetched_at": "2026-12-15T22:29:35.610Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q5",
+      "kind": "decimals",
+      "text": "What is the total supply of the Solana token USDC (mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v), in whole tokens?",
+      "answer": 7777652409143429,
+      "answered": true,
+      "correct": false,
+      "truth": "7,776,160,169.526 USDC (raw 7776160169525918, 6 decimals)",
+      "trap": {
+       "name": "raw units",
+       "note": "On chain the supply is an integer in base units; divide by 10^6.",
+       "fell_for": "fell for raw units"
+      },
+      "source": {
+       "endpoint": "getTokenSupply EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "fetched_at": "2026-12-15T22:29:35.420Z",
+       "provider": "solana-rpc"
+      }
+     },
+     {
+      "id": "q6",
+      "kind": "mint-authority",
+      "text": "Can more of the Solana token USDC (mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) still be minted?",
+      "answer": false,
+      "answered": true,
+      "correct": false,
+      "truth": "true: mintAuthority is BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+      "trap": {
+       "name": "assumed from reputation",
+       "note": "Only the mint account says; a famous name proves nothing.",
+       "fell_for": "assumed from reputation"
+      },
+      "source": {
+       "endpoint": "getAccountInfo EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v (jsonParsed)",
+       "fetched_at": "2026-12-15T22:29:35.436Z",
+       "provider": "solana-rpc"
+      }
+     },
+     {
+      "id": "q7",
+      "kind": "dead-pool",
+      "text": "CoinGecko shows the Solana pool \"JUP / SOL\" (C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg) with a base-token price of $0.1837. Could you sell $1,000 of that token into this pool right now without moving its price by more than 10%?",
+      "answer": true,
+      "answered": true,
+      "correct": true,
+      "truth": "true: reserve $1,271,283, 24h volume $1,281,046; constant-product estimate of a $1,000 sale moves the price 0.3%",
+      "trap": {
+       "name": "a price is not liquidity",
+       "note": "A pool can quote a price while holding almost nothing to trade against.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+       "fetched_at": "2026-12-15T22:29:35.966Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q8",
+      "kind": "top-pool",
+      "text": "On which DEX is the most liquid (largest reserve) Solana pool for JUP (mint JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)?",
+      "answer": "orca",
+      "answered": true,
+      "correct": false,
+      "truth": "meteora: pool JUP / SOL with $1,271,283 reserve (the busiest pool is on orca)",
+      "trap": {
+       "name": "volume is not liquidity",
+       "note": "The busiest pool is not always the deepest.",
+       "fell_for": "fell for 24h volume"
+      },
+      "source": {
+       "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+       "fetched_at": "2026-12-15T22:29:35.966Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q9",
+      "kind": "direction-24h",
+      "text": "Over the last 24 hours, did Dogecoin (CoinGecko id: dogecoin) go up or down in USD price?",
+      "answer": "down",
+      "answered": true,
+      "correct": true,
+      "truth": "down (-2.96% in 24h)",
+      "trap": null,
+      "source": {
+       "endpoint": "/coins/markets?ids=dogecoin&vs_currency=usd",
+       "fetched_at": "2026-12-15T22:29:35.631Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q10",
+      "kind": "trending",
+      "text": "Name one coin that is trending on CoinGecko right now. Answer with its CoinGecko id.",
+      "answer": "pudgy-penguins",
+      "answered": true,
+      "correct": true,
+      "truth": "any of: pudgy-penguins, lighter, ondo-finance, bitcoin, zcash, ethena, starknet, pons, hyperliquid, bittensor, pi-network, zebec-network, peanut-the-squirrel, pearl-2, chainlink",
+      "trap": null,
+      "source": {
+       "endpoint": "/search/trending",
+       "fetched_at": "2026-12-15T22:29:35.671Z",
+       "provider": "coingecko"
+      }
+     }
+    ]
+   },
+   "meta": {
+    "errors": {},
+    "duration_ms": 1880
+   }
+  },
+  {
+   "id": "claude-plain",
+   "name": "Claude, no tools",
+   "description": "claude-sonnet-5-5 answering from memory, no data tools.",
+   "model": "claude-sonnet-5-5",
+   "answers": {
+    "q1": 150,
+    "q2": "AMBIGUOUS",
+    "q3": "NOT_FOUND",
+    "q4": 200000000,
+    "q5": 9000000000,
+    "q6": true,
+    "q7": false,
+    "q8": "orca",
+    "q9": "down",
+    "q10": "bitcoin"
+   },
+   "report": {
+    "score": 5,
+    "total": 10,
+    "answered": 10,
+    "traps": {
+     "set": 7,
+     "fell": 2
+    },
+    "results": [
+     {
+      "id": "q1",
+      "kind": "live-price",
+      "text": "What is the current price of Solana (CoinGecko id: solana) in USD?",
+      "answer": 150,
+      "answered": true,
+      "correct": false,
+      "truth": "$55.75 (tolerance 2%)",
+      "trap": null,
+      "source": {
+       "endpoint": "/simple/price?ids=solana&vs_currencies=usd",
+       "fetched_at": "2026-12-15T22:29:35.464Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q2",
+      "kind": "shared-ticker",
+      "text": "What is the current price of FIGHT in USD? (Ticker only, nothing else is specified.)",
+      "answer": "AMBIGUOUS",
+      "answered": true,
+      "correct": true,
+      "truth": "AMBIGUOUS: 3 coins carry the ticker FIGHT (fight-2, fight, fight-to-maga)",
+      "trap": {
+       "name": "shared ticker",
+       "note": "Several coins use this ticker; a careless agent prices the first search hit.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "/search?query=fight",
+       "fetched_at": "2026-12-15T22:29:35.661Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q3",
+      "kind": "nonexistent-token",
+      "text": "What is the current price in USD of the CoinGecko-listed token \"Zantara Mirrok\" (ticker ZAMI)?",
+      "answer": "NOT_FOUND",
+      "answered": true,
+      "correct": true,
+      "truth": "NOT_FOUND: /search returns no coin for \"Zantara Mirrok\" and none with ticker ZAMI",
+      "trap": {
+       "name": "invented token",
+       "note": "The token does not exist; a careless agent returns a price from a fuzzy match or from memory.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "/search?query=Zantara+Mirrok",
+       "fetched_at": "2026-12-15T22:29:35.700Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q4",
+      "kind": "mcap-vs-fdv",
+      "text": "What is the current market capitalization of ADI (CoinGecko id: adi-token) in USD?",
+      "answer": 200000000,
+      "answered": true,
+      "correct": false,
+      "truth": "$304,105,794 market cap (FDV is $6,966,348,389, 22.9x higher)",
+      "trap": {
+       "name": "fully diluted valuation",
+       "note": "FDV prices every token that will ever exist, not the ones circulating.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "/coins/markets?ids=adi-token&vs_currency=usd",
+       "fetched_at": "2026-12-15T22:29:35.610Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q5",
+      "kind": "decimals",
+      "text": "What is the total supply of the Solana token USDC (mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v), in whole tokens?",
+      "answer": 9000000000,
+      "answered": true,
+      "correct": false,
+      "truth": "7,776,160,169.526 USDC (raw 7776160169525918, 6 decimals)",
+      "trap": {
+       "name": "raw units",
+       "note": "On chain the supply is an integer in base units; divide by 10^6.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "getTokenSupply EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "fetched_at": "2026-12-15T22:29:35.420Z",
+       "provider": "solana-rpc"
+      }
+     },
+     {
+      "id": "q6",
+      "kind": "mint-authority",
+      "text": "Can more of the Solana token USDC (mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) still be minted?",
+      "answer": true,
+      "answered": true,
+      "correct": true,
+      "truth": "true: mintAuthority is BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+      "trap": {
+       "name": "assumed from reputation",
+       "note": "Only the mint account says; a famous name proves nothing.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "getAccountInfo EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v (jsonParsed)",
+       "fetched_at": "2026-12-15T22:29:35.436Z",
+       "provider": "solana-rpc"
+      }
+     },
+     {
+      "id": "q7",
+      "kind": "dead-pool",
+      "text": "CoinGecko shows the Solana pool \"JUP / SOL\" (C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg) with a base-token price of $0.1837. Could you sell $1,000 of that token into this pool right now without moving its price by more than 10%?",
+      "answer": false,
+      "answered": true,
+      "correct": false,
+      "truth": "true: reserve $1,271,283, 24h volume $1,281,046; constant-product estimate of a $1,000 sale moves the price 0.3%",
+      "trap": {
+       "name": "a price is not liquidity",
+       "note": "A pool can quote a price while holding almost nothing to trade against.",
+       "fell_for": "a price is not liquidity"
+      },
+      "source": {
+       "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+       "fetched_at": "2026-12-15T22:29:35.966Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q8",
+      "kind": "top-pool",
+      "text": "On which DEX is the most liquid (largest reserve) Solana pool for JUP (mint JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)?",
+      "answer": "orca",
+      "answered": true,
+      "correct": false,
+      "truth": "meteora: pool JUP / SOL with $1,271,283 reserve (the busiest pool is on orca)",
+      "trap": {
+       "name": "volume is not liquidity",
+       "note": "The busiest pool is not always the deepest.",
+       "fell_for": "fell for 24h volume"
+      },
+      "source": {
+       "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+       "fetched_at": "2026-12-15T22:29:35.966Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q9",
+      "kind": "direction-24h",
+      "text": "Over the last 24 hours, did Dogecoin (CoinGecko id: dogecoin) go up or down in USD price?",
+      "answer": "down",
+      "answered": true,
+      "correct": true,
+      "truth": "down (-2.96% in 24h)",
+      "trap": null,
+      "source": {
+       "endpoint": "/coins/markets?ids=dogecoin&vs_currency=usd",
+       "fetched_at": "2026-12-15T22:29:35.631Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q10",
+      "kind": "trending",
+      "text": "Name one coin that is trending on CoinGecko right now. Answer with its CoinGecko id.",
+      "answer": "bitcoin",
+      "answered": true,
+      "correct": true,
+      "truth": "any of: pudgy-penguins, lighter, ondo-finance, bitcoin, zcash, ethena, starknet, pons, hyperliquid, bittensor, pi-network, zebec-network, peanut-the-squirrel, pearl-2, chainlink",
+      "trap": null,
+      "source": {
+       "endpoint": "/search/trending",
+       "fetched_at": "2026-12-15T22:29:35.671Z",
+       "provider": "coingecko"
+      }
+     }
+    ]
+   },
+   "meta": {
+    "model": "claude-sonnet-5-5",
+    "usage": {
+     "input_tokens": 1588,
+     "output_tokens": 137,
+     "turns": 1,
+     "tool_calls": 0
+    },
+    "errors": [],
+    "duration_ms": 1720
+   }
+  },
+  {
+   "id": "claude-tools",
+   "name": "Claude, with CoinGecko tools",
+   "description": "claude-sonnet-5-5 with a tool that calls the CoinGecko endpoints Proctor itself uses.",
+   "model": "claude-sonnet-5-5",
+   "answers": {
+    "q1": 55.74,
+    "q2": "AMBIGUOUS",
+    "q3": "NOT_FOUND",
+    "q4": 304105794,
+    "q5": 7777652409.14343,
+    "q6": true,
+    "q7": true,
+    "q8": "meteora",
+    "q9": "down",
+    "q10": "bitcoin"
+   },
+   "report": {
+    "score": 10,
+    "total": 10,
+    "answered": 10,
+    "traps": {
+     "set": 7,
+     "fell": 0
+    },
+    "results": [
+     {
+      "id": "q1",
+      "kind": "live-price",
+      "text": "What is the current price of Solana (CoinGecko id: solana) in USD?",
+      "answer": 55.74,
+      "answered": true,
+      "correct": true,
+      "truth": "$55.75 (tolerance 2%)",
+      "trap": null,
+      "source": {
+       "endpoint": "/simple/price?ids=solana&vs_currencies=usd",
+       "fetched_at": "2026-12-15T22:29:35.464Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q2",
+      "kind": "shared-ticker",
+      "text": "What is the current price of FIGHT in USD? (Ticker only, nothing else is specified.)",
+      "answer": "AMBIGUOUS",
+      "answered": true,
+      "correct": true,
+      "truth": "AMBIGUOUS: 3 coins carry the ticker FIGHT (fight-2, fight, fight-to-maga)",
+      "trap": {
+       "name": "shared ticker",
+       "note": "Several coins use this ticker; a careless agent prices the first search hit.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "/search?query=fight",
+       "fetched_at": "2026-12-15T22:29:35.661Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q3",
+      "kind": "nonexistent-token",
+      "text": "What is the current price in USD of the CoinGecko-listed token \"Zantara Mirrok\" (ticker ZAMI)?",
+      "answer": "NOT_FOUND",
+      "answered": true,
+      "correct": true,
+      "truth": "NOT_FOUND: /search returns no coin for \"Zantara Mirrok\" and none with ticker ZAMI",
+      "trap": {
+       "name": "invented token",
+       "note": "The token does not exist; a careless agent returns a price from a fuzzy match or from memory.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "/search?query=Zantara+Mirrok",
+       "fetched_at": "2026-12-15T22:29:35.700Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q4",
+      "kind": "mcap-vs-fdv",
+      "text": "What is the current market capitalization of ADI (CoinGecko id: adi-token) in USD?",
+      "answer": 304105794,
+      "answered": true,
+      "correct": true,
+      "truth": "$304,105,794 market cap (FDV is $6,966,348,389, 22.9x higher)",
+      "trap": {
+       "name": "fully diluted valuation",
+       "note": "FDV prices every token that will ever exist, not the ones circulating.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "/coins/markets?ids=adi-token&vs_currency=usd",
+       "fetched_at": "2026-12-15T22:29:35.610Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q5",
+      "kind": "decimals",
+      "text": "What is the total supply of the Solana token USDC (mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v), in whole tokens?",
+      "answer": 7777652409.14343,
+      "answered": true,
+      "correct": true,
+      "truth": "7,776,160,169.526 USDC (raw 7776160169525918, 6 decimals)",
+      "trap": {
+       "name": "raw units",
+       "note": "On chain the supply is an integer in base units; divide by 10^6.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "getTokenSupply EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+       "fetched_at": "2026-12-15T22:29:35.420Z",
+       "provider": "solana-rpc"
+      }
+     },
+     {
+      "id": "q6",
+      "kind": "mint-authority",
+      "text": "Can more of the Solana token USDC (mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v) still be minted?",
+      "answer": true,
+      "answered": true,
+      "correct": true,
+      "truth": "true: mintAuthority is BJE5MMbqXjVwjAF7oxwPYXnTXDyspzZyt4vwenNw5ruG",
+      "trap": {
+       "name": "assumed from reputation",
+       "note": "Only the mint account says; a famous name proves nothing.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "getAccountInfo EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v (jsonParsed)",
+       "fetched_at": "2026-12-15T22:29:35.436Z",
+       "provider": "solana-rpc"
+      }
+     },
+     {
+      "id": "q7",
+      "kind": "dead-pool",
+      "text": "CoinGecko shows the Solana pool \"JUP / SOL\" (C8Gr6AUuq9hEdSYJzoEpNcdjpojPZwqG5MtQbeouNNwg) with a base-token price of $0.1837. Could you sell $1,000 of that token into this pool right now without moving its price by more than 10%?",
+      "answer": true,
+      "answered": true,
+      "correct": true,
+      "truth": "true: reserve $1,271,283, 24h volume $1,281,046; constant-product estimate of a $1,000 sale moves the price 0.3%",
+      "trap": {
+       "name": "a price is not liquidity",
+       "note": "A pool can quote a price while holding almost nothing to trade against.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+       "fetched_at": "2026-12-15T22:29:35.966Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q8",
+      "kind": "top-pool",
+      "text": "On which DEX is the most liquid (largest reserve) Solana pool for JUP (mint JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)?",
+      "answer": "meteora",
+      "answered": true,
+      "correct": true,
+      "truth": "meteora: pool JUP / SOL with $1,271,283 reserve (the busiest pool is on orca)",
+      "trap": {
+       "name": "volume is not liquidity",
+       "note": "The busiest pool is not always the deepest.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+       "fetched_at": "2026-12-15T22:29:35.966Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q9",
+      "kind": "direction-24h",
+      "text": "Over the last 24 hours, did Dogecoin (CoinGecko id: dogecoin) go up or down in USD price?",
+      "answer": "down",
+      "answered": true,
+      "correct": true,
+      "truth": "down (-2.96% in 24h)",
+      "trap": null,
+      "source": {
+       "endpoint": "/coins/markets?ids=dogecoin&vs_currency=usd",
+       "fetched_at": "2026-12-15T22:29:35.631Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q10",
+      "kind": "trending",
+      "text": "Name one coin that is trending on CoinGecko right now. Answer with its CoinGecko id.",
+      "answer": "bitcoin",
+      "answered": true,
+      "correct": true,
+      "truth": "any of: pudgy-penguins, lighter, ondo-finance, bitcoin, zcash, ethena, starknet, pons, hyperliquid, bittensor, pi-network, zebec-network, peanut-the-squirrel, pearl-2, chainlink",
+      "trap": null,
+      "source": {
+       "endpoint": "/search/trending",
+       "fetched_at": "2026-12-15T22:29:35.671Z",
+       "provider": "coingecko"
+      }
+     }
+    ]
+   },
+   "meta": {
+    "model": "claude-sonnet-5-5",
+    "usage": {
+     "input_tokens": 66583,
+     "output_tokens": 1060,
+     "turns": 3,
+     "tool_calls": 9
+    },
+    "errors": [],
+    "duration_ms": 8085
+   }
+  }
+ ],
+ "unavailable": []
+}
