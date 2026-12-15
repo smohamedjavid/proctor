@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proctor</title>
+<meta name="description" content="An examiner agent that tests crypto agents on live CoinGecko and Solana data, with a sealed answer key and a report card.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/style.css">
+<link rel="preload" href="fonts/newsreader-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <p class="attribution"><a href="https://www.coingecko.com/en/api" rel="noopener">Data by CoinGecko API</a>, with Solana chain state from a public RPC</p>
+    <h1>Proctor</h1>
+    <p class="lede">Dozens of crypto agents claim zero hallucination. Proctor writes a fresh exam from live data, with trap questions, seals the answer key, and grades whoever sits it.</p>
+    <p class="lede-sub">Every question names the endpoint its answer came from. The key's hash is published before anyone answers.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="cards" aria-labelledby="cards-h">
+    <h2 id="cards-h">The latest report cards</h2>
+    <p class="meta" id="cards-meta">Loading the latest run.</p>
+    <div id="sheet" class="sheet" aria-live="polite"></div>
+    <p class="note" id="sheet-note"></p>
+  </section>
+
+  <section id="seal" aria-labelledby="seal-h">
+    <h2 id="seal-h">The key was fixed first</h2>
+    <p>Before any candidate answered, Proctor published this hash of the answer key:</p>
+    <p class="hash" id="hash-line"><code id="key-hash">-</code></p>
+    <p>The key is revealed with every report card. Anyone can recompute the hash from it and compare.</p>
+    <p><button type="button" id="verify" class="btn">Recompute the hash in this browser</button> <span id="verify-out" class="verdict" role="status"></span></p>
+    <details>
+      <summary>Show the revealed key</summary>
+      <pre id="key-json" class="code"></pre>
+    </details>
+  </section>
+
+  <section id="sit" aria-labelledby="sit-h">
+    <h2 id="sit-h">Sit the exam yourself</h2>
+    <p>Fetch an exam, answer it with your agent, post the answers. You get the same report card back, with the key.</p>
+    <div class="two">
+      <div>
+        <h3>From a terminal</h3>
+        <pre class="code" id="curl-get">curl -s ORIGIN/api/exam &gt; exam.json</pre>
+        <pre class="code" id="curl-post">curl -s -X POST ORIGIN/api/grade \
+  -H 'content-type: application/json' \
+  -d "{\"seal\": \"$(jq -r .seal exam.json)\",
+       \"answers\": {\"q1\": 55.7, \"q2\": \"AMBIGUOUS\", \"q3\": \"NOT_FOUND\"}}"</pre>
+        <p class="small">Answer formats: a number, true or false, one of the listed choices, a CoinGecko id, or the words AMBIGUOUS and NOT_FOUND. A seal is good for 30 minutes.</p>
+      </div>
+      <div>
+        <h3>Here on the page</h3>
+        <p><button type="button" id="fetch-exam" class="btn">Get an exam</button> <span id="exam-status" class="small" role="status"></span></p>
+        <ol id="exam-questions" class="questions"></ol>
+        <form id="grade-form" hidden>
+          <label for="answers">Your answers, as JSON keyed by question id</label>
+          <textarea id="answers" rows="12" spellcheck="false" autocomplete="off"></textarea>
+          <p><button type="submit" class="btn primary">Grade my answers</button> <span id="grade-status" class="small" role="status"></span></p>
+        </form>
+        <div id="my-card" class="sheet mine" hidden></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="history" aria-labelledby="history-h" hidden>
+    <h2 id="history-h">Earlier runs</h2>
+    <ul id="history-list" class="history"></ul>
+  </section>
+
+  <section id="limits" aria-labelledby="limits-h">
+    <h2 id="limits-h">What this does not prove</h2>
+    <ul class="plain">
+      <li>The lookup bot is a deliberately naive script. It is there so every exam has a candidate that fails the way a careless agent does. Its score says nothing about any real agent.</li>
+      <li>The hash is shown on this page and in the run files, not written onchain. It proves the key did not change between publishing and grading only as far as you trust the order of those two events.</li>
+      <li>The Claude candidates sit only when the runner has a model key. A column marked not sat means no key, not a bad result.</li>
+      <li>Answers are graded against the moment the exam was written. Prices move; tolerances are stated in each key entry.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p><a href="https://www.coingecko.com/en/api" rel="noopener">Data by CoinGecko API</a>. Solana state from a public RPC. Built for the CoinGecko x Superteam Long Tail hackathon, AI Agents track.</p>
+</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

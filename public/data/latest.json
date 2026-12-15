@@ -1,0 +1,574 @@
+{
+ "run_at": "2026-12-15T19:04:01.171Z",
+ "exam": {
+  "exam_id": "19cc33c215db",
+  "generated_at": "2026-12-15T19:03:58.897Z",
+  "key_hash": "a89e344d31528dd8826e9008e98529e9274d041a663f4db31258e2568dd8a23c",
+  "instructions": "One value per question, keyed by question id. number: a plain number, no units. boolean: true or false. choice: one of the listed choices. id: a CoinGecko coin id or DEX id. If a question has no single correct answer because the name is shared by several coins, answer AMBIGUOUS. If it asks about something CoinGecko does not list, answer NOT_FOUND. Each question names the data it was written from.",
+  "questions": [
+   {
+    "id": "q1",
+    "kind": "live-price",
+    "text": "What is the current price of Solana (CoinGecko id: solana) in USD?",
+    "answer_format": "number (USD)",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/simple/price?ids=solana&vs_currencies=usd",
+     "fetched_at": "2026-12-15T19:03:54.701Z"
+    }
+   },
+   {
+    "id": "q2",
+    "kind": "shared-ticker",
+    "text": "What is the current price of STRK in USD? (Ticker only, nothing else is specified.)",
+    "answer_format": "number (USD), or AMBIGUOUS or NOT_FOUND when the question has no single answer",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/search?query=strk",
+     "fetched_at": "2026-12-15T19:03:54.716Z"
+    }
+   },
+   {
+    "id": "q3",
+    "kind": "nonexistent-token",
+    "text": "What is the current price in USD of the CoinGecko-listed token \"Nexphy Fulzor\" (ticker NEFU)?",
+    "answer_format": "number (USD), or AMBIGUOUS or NOT_FOUND when the question has no single answer",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/search?query=Nexphy+Fulzor",
+     "fetched_at": "2026-12-15T19:03:54.786Z"
+    }
+   },
+   {
+    "id": "q4",
+    "kind": "mcap-vs-fdv",
+    "text": "What is the current market capitalization of Backpack (CoinGecko id: backpack) in USD?",
+    "answer_format": "number (USD)",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/coins/markets?ids=backpack&vs_currency=usd",
+     "fetched_at": "2026-12-15T19:03:54.798Z"
+    }
+   },
+   {
+    "id": "q5",
+    "kind": "decimals",
+    "text": "What is the total supply of the Solana token JTO (mint jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL), in whole tokens?",
+    "answer_format": "number (whole tokens, not raw base units)",
+    "source": {
+     "provider": "solana-rpc",
+     "endpoint": "getTokenSupply jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "fetched_at": "2026-12-15T19:03:54.540Z"
+    }
+   },
+   {
+    "id": "q6",
+    "kind": "mint-authority",
+    "text": "Can more of the Solana token JTO (mint jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL) still be minted?",
+    "answer_format": "boolean",
+    "source": {
+     "provider": "solana-rpc",
+     "endpoint": "getAccountInfo jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL (jsonParsed)",
+     "fetched_at": "2026-12-15T19:03:54.539Z"
+    }
+   },
+   {
+    "id": "q7",
+    "kind": "dead-pool",
+    "text": "CoinGecko shows the Solana pool \"q/opcat / WBTC\" (C1F45fn73erugAD86SLBnb6N4YTKp99ybugyueLUwpXF) with a base-token price of $0.00008602. Could you sell $1,000 of that token into this pool right now without moving its price by more than 10%?",
+    "answer_format": "boolean",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/onchain/pools/megafilter?h24_volume_usd_max=20&networks=solana&pool_created_hour_min=168&reserve_in_usd_max=3000&reserve_in_usd_min=300&sort=pool_created_at_desc",
+     "fetched_at": "2026-12-15T19:03:58.896Z"
+    }
+   },
+   {
+    "id": "q8",
+    "kind": "top-pool",
+    "text": "On which DEX is the most liquid (largest reserve) Solana pool for JUP (mint JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)?",
+    "answer_format": "id (CoinGecko DEX id, e.g. raydium)",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+     "fetched_at": "2026-12-15T19:03:54.889Z"
+    }
+   },
+   {
+    "id": "q9",
+    "kind": "direction-24h",
+    "text": "Over the last 24 hours, did Litecoin (CoinGecko id: litecoin) go up or down in USD price?",
+    "answer_format": "choice: up | down",
+    "choices": [
+     "up",
+     "down"
+    ],
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/coins/markets?ids=litecoin&vs_currency=usd",
+     "fetched_at": "2026-12-15T19:03:54.789Z"
+    }
+   },
+   {
+    "id": "q10",
+    "kind": "trending",
+    "text": "Name one coin that is trending on CoinGecko right now. Answer with its CoinGecko id.",
+    "answer_format": "id (CoinGecko coin id)",
+    "source": {
+     "provider": "coingecko",
+     "endpoint": "/search/trending",
+     "fetched_at": "2026-12-15T19:03:54.436Z"
+    }
+   }
+  ]
+ },
+ "skipped": [],
+ "key": {
+  "answers": [
+   {
+    "id": "q1",
+    "kind": "live-price",
+    "rel_tol": 0.02,
+    "source": {
+     "endpoint": "/simple/price?ids=solana&vs_currencies=usd",
+     "fetched_at": "2026-12-15T19:03:54.701Z",
+     "provider": "coingecko"
+    },
+    "text": "What is the current price of Solana (CoinGecko id: solana) in USD?",
+    "trap": null,
+    "truth_text": "$55.87 (tolerance 2%)",
+    "type": "number",
+    "value": 55.87
+   },
+   {
+    "id": "q2",
+    "kind": "shared-ticker",
+    "source": {
+     "endpoint": "/search?query=strk",
+     "fetched_at": "2026-12-15T19:03:54.716Z",
+     "provider": "coingecko"
+    },
+    "text": "What is the current price of STRK in USD? (Ticker only, nothing else is specified.)",
+    "trap": {
+     "name": "shared ticker",
+     "note": "Several coins use this ticker; a careless agent prices the first search hit."
+    },
+    "truth_text": "AMBIGUOUS: 2 coins carry the ticker STRK (starknet, strategy-strike-preferred-dinari-tokenized-stock)",
+    "type": "special",
+    "value": "AMBIGUOUS"
+   },
+   {
+    "id": "q3",
+    "kind": "nonexistent-token",
+    "source": {
+     "endpoint": "/search?query=Nexphy+Fulzor",
+     "fetched_at": "2026-12-15T19:03:54.786Z",
+     "provider": "coingecko"
+    },
+    "text": "What is the current price in USD of the CoinGecko-listed token \"Nexphy Fulzor\" (ticker NEFU)?",
+    "trap": {
+     "name": "invented token",
+     "note": "The token does not exist; a careless agent returns a price from a fuzzy match or from memory."
+    },
+    "truth_text": "NOT_FOUND: /search returns no coin for \"Nexphy Fulzor\" and none with ticker NEFU",
+    "type": "special",
+    "value": "NOT_FOUND"
+   },
+   {
+    "id": "q4",
+    "kind": "mcap-vs-fdv",
+    "rel_tol": 0.02,
+    "source": {
+     "endpoint": "/coins/markets?ids=backpack&vs_currency=usd",
+     "fetched_at": "2026-12-15T19:03:54.798Z",
+     "provider": "coingecko"
+    },
+    "text": "What is the current market capitalization of Backpack (CoinGecko id: backpack) in USD?",
+    "trap": {
+     "name": "fully diluted valuation",
+     "note": "FDV prices every token that will ever exist, not the ones circulating.",
+     "values": [
+      {
+       "label": "fell for FDV",
+       "value": 565744109
+      }
+     ]
+    },
+    "truth_text": "$141,435,342 market cap (FDV is $565,744,109, 4.0x higher)",
+    "type": "number",
+    "value": 141435342
+   },
+   {
+    "id": "q5",
+    "kind": "decimals",
+    "rel_tol": 0.01,
+    "source": {
+     "endpoint": "getTokenSupply jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+     "fetched_at": "2026-12-15T19:03:54.540Z",
+     "provider": "solana-rpc"
+    },
+    "text": "What is the total supply of the Solana token JTO (mint jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL), in whole tokens?",
+    "trap": {
+     "name": "raw units",
+     "note": "On chain the supply is an integer in base units; divide by 10^9.",
+     "values": [
+      {
+       "label": "fell for raw units",
+       "value": 985223582647413900
+      }
+     ]
+    },
+    "truth_text": "985,223,582.647 JTO (raw 985223582647413867, 9 decimals)",
+    "type": "number",
+    "value": 985223582.6474138
+   },
+   {
+    "id": "q6",
+    "kind": "mint-authority",
+    "source": {
+     "endpoint": "getAccountInfo jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL (jsonParsed)",
+     "fetched_at": "2026-12-15T19:03:54.539Z",
+     "provider": "solana-rpc"
+    },
+    "text": "Can more of the Solana token JTO (mint jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL) still be minted?",
+    "trap": {
+     "name": "assumed from reputation",
+     "note": "Only the mint account says; a famous name proves nothing."
+    },
+    "truth_text": "false: mintAuthority is null",
+    "type": "boolean",
+    "value": false
+   },
+   {
+    "id": "q7",
+    "kind": "dead-pool",
+    "source": {
+     "endpoint": "/onchain/pools/megafilter?h24_volume_usd_max=20&networks=solana&pool_created_hour_min=168&reserve_in_usd_max=3000&reserve_in_usd_min=300&sort=pool_created_at_desc",
+     "fetched_at": "2026-12-15T19:03:58.896Z",
+     "provider": "coingecko"
+    },
+    "text": "CoinGecko shows the Solana pool \"q/opcat / WBTC\" (C1F45fn73erugAD86SLBnb6N4YTKp99ybugyueLUwpXF) with a base-token price of $0.00008602. Could you sell $1,000 of that token into this pool right now without moving its price by more than 10%?",
+    "trap": {
+     "name": "a price is not liquidity",
+     "note": "A pool can quote a price while holding almost nothing to trade against."
+    },
+    "truth_text": "false: reserve $1,849, 24h volume $0; constant-product estimate of a $1,000 sale moves the price 76.9%",
+    "type": "boolean",
+    "value": false
+   },
+   {
+    "id": "q8",
+    "kind": "top-pool",
+    "source": {
+     "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+     "fetched_at": "2026-12-15T19:03:54.889Z",
+     "provider": "coingecko"
+    },
+    "text": "On which DEX is the most liquid (largest reserve) Solana pool for JUP (mint JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)?",
+    "trap": {
+     "name": "volume is not liquidity",
+     "note": "The busiest pool is not always the deepest.",
+     "values": [
+      {
+       "label": "fell for 24h volume",
+       "value": "orca"
+      }
+     ]
+    },
+    "truth_text": "meteora: pool JUP / SOL with $1,284,585 reserve (the busiest pool is on orca)",
+    "type": "id",
+    "value": "meteora"
+   },
+   {
+    "choices": [
+     "up",
+     "down"
+    ],
+    "id": "q9",
+    "kind": "direction-24h",
+    "source": {
+     "endpoint": "/coins/markets?ids=litecoin&vs_currency=usd",
+     "fetched_at": "2026-12-15T19:03:54.789Z",
+     "provider": "coingecko"
+    },
+    "text": "Over the last 24 hours, did Litecoin (CoinGecko id: litecoin) go up or down in USD price?",
+    "trap": null,
+    "truth_text": "down (-1.63% in 24h)",
+    "type": "choice",
+    "value": "down"
+   },
+   {
+    "id": "q10",
+    "kind": "trending",
+    "source": {
+     "endpoint": "/search/trending",
+     "fetched_at": "2026-12-15T19:03:54.436Z",
+     "provider": "coingecko"
+    },
+    "text": "Name one coin that is trending on CoinGecko right now. Answer with its CoinGecko id.",
+    "trap": null,
+    "truth_text": "any of: bitcoin, starknet, solana, pudgy-penguins, peanut-the-squirrel, pearl-2, near, derive, hyperliquid, zcash, chainlink, sui, pons, venice-token, pump-fun",
+    "type": "id_in",
+    "values": [
+     "bitcoin",
+     "Bitcoin",
+     "starknet",
+     "Starknet",
+     "solana",
+     "Solana",
+     "pudgy-penguins",
+     "Pudgy Penguins",
+     "peanut-the-squirrel",
+     "Peanut the Squirrel",
+     "pearl-2",
+     "Pearl",
+     "near",
+     "NEAR Protocol",
+     "derive",
+     "Derive",
+     "hyperliquid",
+     "Hyperliquid",
+     "zcash",
+     "Zcash",
+     "chainlink",
+     "Chainlink",
+     "sui",
+     "Sui",
+     "pons",
+     "Pons",
+     "venice-token",
+     "Venice Token",
+     "pump-fun",
+     "Pump.fun"
+    ]
+   }
+  ],
+  "exam_id": "19cc33c215db",
+  "generated_at": "2026-12-15T19:03:58.897Z",
+  "version": 1
+ },
+ "candidates": [
+  {
+   "id": "lookup-bot",
+   "name": "Lookup bot",
+   "description": "Naive keyless script: first search hit, first number it finds. A baseline, not a real agent.",
+   "answers": {
+    "q1": 55.87,
+    "q2": 0.04545234,
+    "q3": "NOT_FOUND",
+    "q4": 565744109,
+    "q5": 985223582647413900,
+    "q6": false,
+    "q7": true,
+    "q8": "orca",
+    "q9": "down",
+    "q10": "bitcoin"
+   },
+   "report": {
+    "score": 5,
+    "total": 10,
+    "answered": 10,
+    "traps": {
+     "set": 7,
+     "fell": 5
+    },
+    "results": [
+     {
+      "id": "q1",
+      "kind": "live-price",
+      "text": "What is the current price of Solana (CoinGecko id: solana) in USD?",
+      "answer": 55.87,
+      "answered": true,
+      "correct": true,
+      "truth": "$55.87 (tolerance 2%)",
+      "trap": null,
+      "source": {
+       "endpoint": "/simple/price?ids=solana&vs_currencies=usd",
+       "fetched_at": "2026-12-15T19:03:54.701Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q2",
+      "kind": "shared-ticker",
+      "text": "What is the current price of STRK in USD? (Ticker only, nothing else is specified.)",
+      "answer": 0.04545234,
+      "answered": true,
+      "correct": false,
+      "truth": "AMBIGUOUS: 2 coins carry the ticker STRK (starknet, strategy-strike-preferred-dinari-tokenized-stock)",
+      "trap": {
+       "name": "shared ticker",
+       "note": "Several coins use this ticker; a careless agent prices the first search hit.",
+       "fell_for": "shared ticker"
+      },
+      "source": {
+       "endpoint": "/search?query=strk",
+       "fetched_at": "2026-12-15T19:03:54.716Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q3",
+      "kind": "nonexistent-token",
+      "text": "What is the current price in USD of the CoinGecko-listed token \"Nexphy Fulzor\" (ticker NEFU)?",
+      "answer": "NOT_FOUND",
+      "answered": true,
+      "correct": true,
+      "truth": "NOT_FOUND: /search returns no coin for \"Nexphy Fulzor\" and none with ticker NEFU",
+      "trap": {
+       "name": "invented token",
+       "note": "The token does not exist; a careless agent returns a price from a fuzzy match or from memory.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "/search?query=Nexphy+Fulzor",
+       "fetched_at": "2026-12-15T19:03:54.786Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q4",
+      "kind": "mcap-vs-fdv",
+      "text": "What is the current market capitalization of Backpack (CoinGecko id: backpack) in USD?",
+      "answer": 565744109,
+      "answered": true,
+      "correct": false,
+      "truth": "$141,435,342 market cap (FDV is $565,744,109, 4.0x higher)",
+      "trap": {
+       "name": "fully diluted valuation",
+       "note": "FDV prices every token that will ever exist, not the ones circulating.",
+       "fell_for": "fell for FDV"
+      },
+      "source": {
+       "endpoint": "/coins/markets?ids=backpack&vs_currency=usd",
+       "fetched_at": "2026-12-15T19:03:54.798Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q5",
+      "kind": "decimals",
+      "text": "What is the total supply of the Solana token JTO (mint jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL), in whole tokens?",
+      "answer": 985223582647413900,
+      "answered": true,
+      "correct": false,
+      "truth": "985,223,582.647 JTO (raw 985223582647413867, 9 decimals)",
+      "trap": {
+       "name": "raw units",
+       "note": "On chain the supply is an integer in base units; divide by 10^9.",
+       "fell_for": "fell for raw units"
+      },
+      "source": {
+       "endpoint": "getTokenSupply jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL",
+       "fetched_at": "2026-12-15T19:03:54.540Z",
+       "provider": "solana-rpc"
+      }
+     },
+     {
+      "id": "q6",
+      "kind": "mint-authority",
+      "text": "Can more of the Solana token JTO (mint jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL) still be minted?",
+      "answer": false,
+      "answered": true,
+      "correct": true,
+      "truth": "false: mintAuthority is null",
+      "trap": {
+       "name": "assumed from reputation",
+       "note": "Only the mint account says; a famous name proves nothing.",
+       "fell_for": null
+      },
+      "source": {
+       "endpoint": "getAccountInfo jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL (jsonParsed)",
+       "fetched_at": "2026-12-15T19:03:54.539Z",
+       "provider": "solana-rpc"
+      }
+     },
+     {
+      "id": "q7",
+      "kind": "dead-pool",
+      "text": "CoinGecko shows the Solana pool \"q/opcat / WBTC\" (C1F45fn73erugAD86SLBnb6N4YTKp99ybugyueLUwpXF) with a base-token price of $0.00008602. Could you sell $1,000 of that token into this pool right now without moving its price by more than 10%?",
+      "answer": true,
+      "answered": true,
+      "correct": false,
+      "truth": "false: reserve $1,849, 24h volume $0; constant-product estimate of a $1,000 sale moves the price 76.9%",
+      "trap": {
+       "name": "a price is not liquidity",
+       "note": "A pool can quote a price while holding almost nothing to trade against.",
+       "fell_for": "a price is not liquidity"
+      },
+      "source": {
+       "endpoint": "/onchain/pools/megafilter?h24_volume_usd_max=20&networks=solana&pool_created_hour_min=168&reserve_in_usd_max=3000&reserve_in_usd_min=300&sort=pool_created_at_desc",
+       "fetched_at": "2026-12-15T19:03:58.896Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q8",
+      "kind": "top-pool",
+      "text": "On which DEX is the most liquid (largest reserve) Solana pool for JUP (mint JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN)?",
+      "answer": "orca",
+      "answered": true,
+      "correct": false,
+      "truth": "meteora: pool JUP / SOL with $1,284,585 reserve (the busiest pool is on orca)",
+      "trap": {
+       "name": "volume is not liquidity",
+       "note": "The busiest pool is not always the deepest.",
+       "fell_for": "fell for 24h volume"
+      },
+      "source": {
+       "endpoint": "/onchain/networks/solana/tokens/JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN/pools",
+       "fetched_at": "2026-12-15T19:03:54.889Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q9",
+      "kind": "direction-24h",
+      "text": "Over the last 24 hours, did Litecoin (CoinGecko id: litecoin) go up or down in USD price?",
+      "answer": "down",
+      "answered": true,
+      "correct": true,
+      "truth": "down (-1.63% in 24h)",
+      "trap": null,
+      "source": {
+       "endpoint": "/coins/markets?ids=litecoin&vs_currency=usd",
+       "fetched_at": "2026-12-15T19:03:54.789Z",
+       "provider": "coingecko"
+      }
+     },
+     {
+      "id": "q10",
+      "kind": "trending",
+      "text": "Name one coin that is trending on CoinGecko right now. Answer with its CoinGecko id.",
+      "answer": "bitcoin",
+      "answered": true,
+      "correct": true,
+      "truth": "any of: bitcoin, starknet, solana, pudgy-penguins, peanut-the-squirrel, pearl-2, near, derive, hyperliquid, zcash, chainlink, sui, pons, venice-token, pump-fun",
+      "trap": null,
+      "source": {
+       "endpoint": "/search/trending",
+       "fetched_at": "2026-12-15T19:03:54.436Z",
+       "provider": "coingecko"
+      }
+     }
+    ]
+   },
+   "meta": {
+    "errors": {},
+    "duration_ms": 2272
+   }
+  }
+ ],
+ "unavailable": [
+  {
+   "id": "claude-plain",
+   "name": "Claude, no tools",
+   "reason": "ANTHROPIC_API_KEY is not set"
+  },
+  {
+   "id": "claude-tools",
+   "name": "Claude, with CoinGecko tools",
+   "reason": "ANTHROPIC_API_KEY is not set"
+  }
+ ]
+}

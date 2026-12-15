@@ -1,0 +1,51 @@
+# Writes a fresh exam, sits every candidate that has what it needs, and commits the run to public/data/.
+# It does nothing useful until the repository owner adds secrets (Settings > Secrets and variables > Actions):
+#   COINGECKO_API_KEY   required
+#   COINGECKO_PLAN      optional, "pro" for the paid host; anything else uses the demo host
+#   ANTHROPIC_API_KEY   optional; without it only the lookup bot sits
+#   SOLANA_RPC_URL      optional; a private RPC avoids the public endpoint's rate limits
+name: daily-exam
+
+on:
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-exam
+  cancel-in-progress: false
+
+jobs:
+  sit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check the key is there
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+        run: |
+          if [ -z "$COINGECKO_API_KEY" ]; then echo "COINGECKO_API_KEY is not set as a repository secret; nothing to do."; exit 1; fi
+      - name: Test
+        run: npm test
+      - name: Sit the exam
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+          COINGECKO_PLAN: ${{ secrets.COINGECKO_PLAN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SOLANA_RPC_URL: ${{ secrets.SOLANA_RPC_URL }}
+        run: npm run sit
+      - name: Commit the run
+        run: |
+          git config user.name "proctor-bot"
+          git config user.email "proctor-bot@users.noreply.github.com"
+          git add public/data
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git commit -m "Daily exam run $(date -u +%F)"
+          git push

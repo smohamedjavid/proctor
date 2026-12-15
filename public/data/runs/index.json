@@ -1,0 +1,20 @@
+[
+ {
+  "file": "2026-12-15T19-04-01-171Z.json",
+  "run_at": "2026-12-15T19:04:01.171Z",
+  "exam_id": "19cc33c215db",
+  "key_hash": "a89e344d31528dd8826e9008e98529e9274d041a663f4db31258e2568dd8a23c",
+  "scores": {
+   "lookup-bot": "5/10"
+  }
+ },
+ {
+  "file": "2026-12-15T18-57-21-689Z.json",
+  "run_at": "2026-12-15T18:57:21.689Z",
+  "exam_id": "80251b79d216",
+  "key_hash": "da57419ee0245bb18bf8bac6aaaba4a09ced7a7a785020c4c84862029bdd27a9",
+  "scores": {
+   "lookup-bot": "6/10"
+  }
+ }
+]
