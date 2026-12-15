@@ -26,6 +26,9 @@
     "api/sit.js": {
       "maxDuration": 60
     },
+    "api/sample-agent.js": {
+      "maxDuration": 15
+    },
     "api/examine.js": {
       "maxDuration": 60
     }

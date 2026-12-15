@@ -125,3 +125,23 @@ test('the proxy handler: GET only, 400 on bad paths, and a plain error with no k
   assert.equal(r.status, 500); assert.equal(r.body.error, 'not_configured');
   if (saved) process.env.COINGECKO_API_KEY = saved;
 });
+
+test('sample agent: POST only, validates the body, answers NOT_FOUND for an unknown question', async () => {
+  const { default: handler, _reset } = await import('../api/sample-agent.js');
+  _reset();
+  const call = async (method, body) => {
+    const { Readable } = await import('node:stream');
+    const req = Readable.from(body === undefined ? [] : [Buffer.from(typeof body === 'string' ? body : JSON.stringify(body))]);
+    req.method = method; req.headers = { 'content-type': 'application/json' }; req.socket = { remoteAddress: '203.0.113.9' };
+    let status, out = '';
+    const res = { setHeader() {}, writeHead(s) { status = s; }, set statusCode(s) { status = s; }, get statusCode() { return status; }, end(b) { out = b || ''; } };
+    await handler(req, res);
+    return { status, json: out ? JSON.parse(out) : null };
+  };
+  assert.equal((await call('GET')).status, 405);
+  assert.equal((await call('POST', 'nope')).status, 400);
+  assert.equal((await call('POST', { id: 'q1' })).status, 400);
+  const r = await call('POST', { id: 'qx', text: 'What is the weather?', answer_format: 'text' });
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.json, { answer: 'NOT_FOUND' });
+});

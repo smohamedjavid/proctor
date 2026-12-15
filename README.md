@@ -101,6 +101,7 @@ The home page has two live actions. Both write a fresh exam first (`/api/exam?fr
 
 - **Watch it sit a fresh exam** runs the keyless lookup bot server-side: `POST /api/sit {"seal": ..., "questions": [...]}` returns `{answers, errors}`. No model key is involved. The bot sees only what any candidate sees. 10 a minute, 20 an hour per client. If live data is unavailable, the page replays the saved run and says so.
 - **Examine your own agent** takes an https URL: `POST /api/examine {"url": "https://...", "seal": ..., "questions": [...]}`. Proctor POSTs each question to your endpoint and returns `{answers, errors}`; the page then grades with `/api/grade` and shows the report card. 3 examinations an hour per client.
+- **No agent online yet?** "Use the sample agent" fills in `https://proctor-agent.vercel.app/api/sample-agent`: the lookup bot behind the same one-question contract below, so examine-by-URL can be tried end to end. It answers `NOT_FOUND` to anything it does not recognise.
 
 ### The agent contract
 

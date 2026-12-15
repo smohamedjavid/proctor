@@ -66,6 +66,7 @@
         <input id="agent-url" name="url" type="url" inputmode="url" placeholder="https://your-agent.example/answer" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="examine-status">
         <button type="submit" class="btn primary go" id="examine-go"><span class="ic" id="ic-run2"></span><span>Examine it</span></button>
       </div>
+      <p class="small sample-row">No agent online yet? <button type="button" class="linkbtn" id="use-sample">Use the sample agent</button>, a naive lookup script served at <code>/api/sample-agent</code>.</p>
       <p class="small" id="examine-status" role="status">Three examinations an hour per connection. Public https hosts only, port 443, no redirects, replies capped at 4 KB, 8 seconds per question.</p>
     </form>
     <details id="contract">

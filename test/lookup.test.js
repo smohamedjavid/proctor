@@ -45,3 +45,17 @@ test('a look-up that fails leaves the question unanswered, with the reason recor
   assert.deepEqual(answers, {});
   assert.equal(meta.errors.q1, 'down'); assert.match(meta.errors.q2, /no rule/);
 });
+
+test('kindOf reads every exam question kind from its text alone, and the sample agent answers like the bot', async () => {
+  const { kindOf, answerOne } = await import('../lib/candidates/lookup.js');
+  for (const seed of [1, 2, 3, 8, 21]) {
+    const { exam } = await generateExam({ cg: fakeCg(), sol: fakeSol, rand: seeded(seed) });
+    for (const q of exam.questions) assert.equal(kindOf(q.text), q.kind, q.text);
+  }
+  assert.equal(kindOf('What is the weather?'), null);
+  assert.equal(kindOf(42), null);
+  assert.equal(await answerOne('What is the weather?'), null);
+  const { exam } = await generateExam({ cg: fakeCg(), sol: fakeSol, rand: seeded(8) });
+  const q1 = exam.questions.find((q) => q.kind === 'live-price');
+  assert.equal(await answerOne(q1.text, fakeCg()), 100);
+});

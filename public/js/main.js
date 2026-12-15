@@ -186,6 +186,7 @@ async function examineIt(ev) {
 function wireLive() {
   $('watch').addEventListener('click', watchItSit);
   $('examine-form').addEventListener('submit', examineIt);
+  $('use-sample').addEventListener('click', () => { $('agent-url').value = new URL('api/sample-agent', location.href).href; $('examine-go').focus(); });
   $('restore').addEventListener('click', () => { if (saved && !state.busy) { paintSaved(saved); $('sheet-note').textContent = ''; $('cards').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
 }
 
