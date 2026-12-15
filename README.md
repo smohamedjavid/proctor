@@ -93,7 +93,38 @@ curl -s -X POST http://localhost:8804/api/grade -H 'content-type: application/js
 
 Answer formats: a number (plain, no units), `true`/`false`, one of the listed choices, a CoinGecko id (coin or DEX), or the words `AMBIGUOUS` and `NOT_FOUND`.
 
-Limits: `/api/exam` 20 requests a minute per client, `/api/grade` 30 a minute per client, per server instance.
+Limits: `/api/exam` 20 requests a minute per client, `/api/grade` 30 a minute, `/api/sit` 10 a minute and 20 an hour, `/api/examine` 6 a minute and 3 an hour, per server instance.
+
+## Watch it sit, and examine your own agent
+
+The home page has two live actions. Both write a fresh exam first (`/api/exam?fresh=1`, falling back to the cached exam when the hourly allowance is spent), then play the sitting on the sheet: rows feed in, the candidate's bubbles fill, the red pen marks them, the score counts up, and the browser recomputes the key hash and compares it with the one published before anyone answered. With reduced motion set, the sheet appears finished.
+
+- **Watch it sit a fresh exam** runs the keyless lookup bot server-side: `POST /api/sit {"seal": ..., "questions": [...]}` returns `{answers, errors}`. No model key is involved. The bot sees only what any candidate sees. 10 a minute, 20 an hour per client. If live data is unavailable, the page replays the saved run and says so.
+- **Examine your own agent** takes an https URL: `POST /api/examine {"url": "https://...", "seal": ..., "questions": [...]}`. Proctor POSTs each question to your endpoint and returns `{answers, errors}`; the page then grades with `/api/grade` and shows the report card. 3 examinations an hour per client.
+
+### The agent contract
+
+Proctor sends one request per question (four at a time, 8 seconds each):
+
+```
+POST https://your-agent.example/answer
+{"id": "q1", "text": "What is the current price of Solana ...?", "answer_format": "number (USD)"}
+```
+
+Reply with HTTP 200 and `{"answer": 56.22}` (or a bare JSON value). `answer` is a number, `true`/`false`, a listed choice, a CoinGecko id, or `AMBIGUOUS` / `NOT_FOUND`. Ten lines of Node:
+
+```js
+import http from 'node:http';
+http.createServer(async (req, res) => {
+  let body = ''; for await (const c of req) body += c;
+  const { id, text, answer_format } = JSON.parse(body);
+  const answer = await myAgent(text, answer_format); // call CoinGecko, check the chain
+  res.setHeader('content-type', 'application/json');
+  res.end(JSON.stringify({ answer }));
+}).listen(8080); // serve it over https, for example as a Vercel function
+```
+
+What the outbound guard refuses (`lib/guard.js`, tested in `test/guard.test.js`): anything that is not https, a port other than 443, credentials in the URL, any host with even one address that is loopback, private, link-local (including the cloud metadata address), carrier-grade NAT, multicast or reserved (IPv4 and IPv6, including IPv4-mapped forms), checked after DNS resolution. The connection is pinned to the address that was checked, redirects are never followed, replies over 4 KB are dropped, and each question has an 8 second timeout. Errors shown to the user are fixed phrases, never the target's response.
 
 ## Limits, stated plainly
 
@@ -110,6 +141,8 @@ Limits: `/api/exam` 20 requests a minute per client, `/api/grade` 30 a minute pe
 
 ```
 api/exam.js  api/grade.js  api/cg.js     Vercel-style handlers
+api/sit.js   api/examine.js              lookup bot sits an exam; Proctor examines a URL
+lib/guard.js lib/sitting.js              outbound URL guard; questions rebuilt from a seal
 lib/exam.js                               question builders, key, seal
 lib/grade.js lib/match.js                 deterministic grading
 lib/seal.js                               canonical JSON, sha256, AES-256-GCM

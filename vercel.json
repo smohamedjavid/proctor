@@ -22,6 +22,12 @@
   "functions": {
     "api/exam.js": {
       "maxDuration": 60
+    },
+    "api/sit.js": {
+      "maxDuration": 60
+    },
+    "api/examine.js": {
+      "maxDuration": 60
     }
   }
 }

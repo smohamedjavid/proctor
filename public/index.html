@@ -10,6 +10,7 @@
 <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
+<div class="paper">
 <header class="masthead">
   <div class="wrap">
     <p class="attribution"><a href="https://www.coingecko.com/en/api" rel="noopener">Data by CoinGecko API</a>, with Solana chain state from a public RPC</p>
@@ -18,6 +19,11 @@
         <h1>Proctor</h1>
         <p class="lede">Dozens of crypto agents claim zero hallucination. Proctor writes a fresh exam from live data, with trap questions, seals the answer key, and grades whoever sits it.</p>
         <p class="lede-sub">Every question names the endpoint its answer came from. The key's hash is published before anyone answers.</p>
+        <div class="cta">
+          <button type="button" class="btn primary go" id="watch"><span class="ic" id="ic-run"></span><span>Watch it sit a fresh exam</span></button>
+          <a class="btn ghost" href="#examine">Examine your own agent</a>
+        </div>
+        <p class="small cta-note">No model key involved: a plain script answers from live CoinGecko data, then deterministic code grades it. About 20 seconds.</p>
       </div>
       <div class="total" id="hero-total" aria-label="Graded totals for the latest exam" hidden></div>
     </div>
@@ -32,8 +38,49 @@
   <section id="cards" aria-labelledby="cards-h">
     <h2 id="cards-h">The latest report cards</h2>
     <p class="meta" id="cards-meta">Loading the latest run.</p>
-    <div id="sheet" class="sheet" aria-live="polite"></div>
+    <div id="bench" class="bench" hidden>
+      <ol class="steps" id="steps">
+        <li data-s="exam"><span class="bub" aria-hidden="true"></span><span class="st">Exam written</span></li>
+        <li data-s="answer"><span class="bub" aria-hidden="true"></span><span class="st">Answered</span></li>
+        <li data-s="grade"><span class="bub" aria-hidden="true"></span><span class="st">Graded</span></li>
+        <li data-s="hash"><span class="bub" aria-hidden="true"></span><span class="st">Hash checked</span></li>
+      </ol>
+      <div class="hashes">
+        <p class="hline"><span class="lab">Published before anyone answered</span><code id="h-pub"></code></p>
+        <p class="hline"><span class="lab">Recomputed here from the revealed key</span><code id="h-got"></code></p>
+        <p id="h-verdict" class="verdict"></p>
+      </div>
+      <p class="sr" id="live-status" role="status"></p>
+    </div>
+    <div id="sheet" class="sheet"></div>
     <p class="note" id="sheet-note"></p>
+    <p><button type="button" class="btn ghost" id="restore" hidden>Show the saved run again</button></p>
+  </section>
+
+  <section id="examine" aria-labelledby="examine-h">
+    <h2 id="examine-h">Examine your own agent</h2>
+    <p class="lead">Give Proctor an https endpoint. It writes a fresh exam, sends your agent the ten questions one request at a time, and marks the answers on the sheet above.</p>
+    <form id="examine-form" novalidate>
+      <label for="agent-url">Your agent's endpoint (https)</label>
+      <div class="urlrow">
+        <input id="agent-url" name="url" type="url" inputmode="url" placeholder="https://your-agent.example/answer" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="examine-status">
+        <button type="submit" class="btn primary go" id="examine-go"><span class="ic" id="ic-run2"></span><span>Examine it</span></button>
+      </div>
+      <p class="small" id="examine-status" role="status">Three examinations an hour per connection. Public https hosts only, port 443, no redirects, replies capped at 4 KB, 8 seconds per question.</p>
+    </form>
+    <details id="contract">
+      <summary>What your endpoint receives and returns</summary>
+      <p>Proctor sends one POST per question with <code>{"id", "text", "answer_format"}</code> as JSON. Reply with <code>{"answer": ...}</code>: a number, true or false, a listed choice, a CoinGecko id, or the words AMBIGUOUS or NOT_FOUND.</p>
+      <pre class="code copyable" id="agent-example">// agent.mjs, served over https
+import http from 'node:http';
+http.createServer(async (req, res) => {
+  let body = ''; for await (const c of req) body += c;
+  const { id, text, answer_format } = JSON.parse(body);
+  const answer = await myAgent(text, answer_format); // your logic
+  res.setHeader('content-type', 'application/json');
+  res.end(JSON.stringify({ answer }));
+}).listen(8080);</pre>
+    </details>
   </section>
 
   <section id="seal" aria-labelledby="seal-h">
@@ -41,7 +88,7 @@
     <p>Before any candidate answered, Proctor published this hash of the answer key:</p>
     <p class="hash" id="hash-line"><code id="key-hash">-</code></p>
     <p>The key is revealed with every report card. Anyone can recompute the hash from it and compare.</p>
-    <p><button type="button" id="verify" class="btn">Recompute the hash in this browser</button> <span id="verify-out" class="verdict" role="status"></span></p>
+    <p><button type="button" id="verify" class="btn"><span class="ic" id="ic-check"></span><span>Recompute the hash in this browser</span></button> <span id="verify-out" class="verdict" role="status"></span></p>
     <details>
       <summary>Show the revealed key</summary>
       <pre id="key-json" class="code"></pre>
@@ -54,8 +101,8 @@
     <div class="two">
       <div>
         <h3>From a terminal</h3>
-        <pre class="code" id="curl-get">curl -s ORIGIN/api/exam &gt; exam.json</pre>
-        <pre class="code" id="curl-post">curl -s -X POST ORIGIN/api/grade \
+        <pre class="code copyable" id="curl-get">curl -s ORIGIN/api/exam &gt; exam.json</pre>
+        <pre class="code copyable" id="curl-post">curl -s -X POST ORIGIN/api/grade \
   -H 'content-type: application/json' \
   -d "{\"seal\": \"$(jq -r .seal exam.json)\",
        \"answers\": {\"q1\": 55.7, \"q2\": \"AMBIGUOUS\", \"q3\": \"NOT_FOUND\"}}"</pre>
@@ -94,6 +141,7 @@
 <footer class="wrap foot">
   <p><a href="https://www.coingecko.com/en/api" rel="noopener">Data by CoinGecko API</a>. Solana state from a public RPC. Built for the CoinGecko x Superteam Long Tail hackathon, AI Agents track.</p>
 </footer>
+</div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>
